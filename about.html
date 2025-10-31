@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - SkateSwap</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>SkateSwap</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="post.html">Sell</a>
+                <a href="about.html">About</a>
+                <!-- Updated navigation to match other pages with proper auth buttons and user menu -->
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn-primary">Login</a>
+                    <a href="register.html" class="btn-secondary">Register</a>
+                </div>
+                <div class="user-menu" style="display: none;">
+                    <!-- Dynamic user menu content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <section class="about-section">
+        <div class="container">
+            <h1>About SkateSwap</h1>
+            <p>SkateSwap is the premier marketplace for skateboard gear, connecting skaters worldwide to buy, sell, and trade equipment. Built by skaters, for skaters.</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🛹 For the Community</h3>
+                    <p>We're passionate skaters who understand the importance of quality gear and fair prices.</p>
+                </div>
+                <div class="about-card">
+                    <h3>🔒 Safe & Secure</h3>
+                    <p>Verified sellers, secure payments, and buyer protection ensure safe transactions.</p>
+                </div>
+                <div class="about-card">
+                    <h3>🌍 Global Reach</h3>
+                    <p>Connect with skaters worldwide to find rare gear and unique setups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkateSwap</h3>
+                    <p>The trusted marketplace for skateboard gear</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="browse.html">Browse</a>
+                    <a href="post.html">Sell</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Safety</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Added authentication JavaScript integration -->
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Initialize authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            window.authManager.checkAuthStatus();
+        });
+    </script>
+</body>
+</html>

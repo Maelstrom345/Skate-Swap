@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Gear - SkateSwap</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>SkateSwap</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="post.html">Sell</a>
+                <a href="about.html">About</a>
+                <!-- Updated to use consistent auth navigation structure -->
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn-primary">Login</a>
+                    <a href="register.html" class="btn-secondary">Register</a>
+                </div>
+                <div class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <span class="username"></span>
+                        <div class="dropdown">
+                            <a href="dashboard.html">Dashboard</a>
+                            <a href="post.html">Post Item</a>
+                            <a href="#" onclick="window.authManager.logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Browse Header -->
+    <section class="browse-header">
+        <div class="container">
+            <h1>Browse Skateboard Gear</h1>
+            <p>Find your next setup from the community</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-bar">
+                <!-- Added IDs for dynamic filtering -->
+                <input type="text" id="search-input" placeholder="Search gear..." class="search-input" onkeyup="listingsManager.searchListings()">
+                <select id="category-filter" class="filter-select" onchange="listingsManager.searchListings()">
+                    <option value="">All Categories</option>
+                    <option value="Complete Boards">Complete Boards</option>
+                    <option value="Parts & Hardware">Parts & Hardware</option>
+                    <option value="Shoes & Apparel">Shoes & Apparel</option>
+                    <option value="Protection">Protection</option>
+                </select>
+                <select id="condition-filter" class="filter-select" onchange="listingsManager.searchListings()">
+                    <option value="">All Conditions</option>
+                    <option value="New">New</option>
+                    <option value="Like New">Like New</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                </select>
+                <div class="price-filters">
+                    <input type="number" id="min-price" placeholder="Min $" onchange="listingsManager.searchListings()">
+                    <input type="number" id="max-price" placeholder="Max $" onchange="listingsManager.searchListings()">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listings Grid -->
+    <section class="listings">
+        <div class="container">
+            <!-- Made listings grid dynamic -->
+            <div class="listings-grid" id="listings-container">
+                <!-- Dynamic listings will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkateSwap</h3>
+                    <p>The trusted marketplace for skateboard gear</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="browse.html">Browse</a>
+                    <a href="post.html">Sell</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Safety</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Added JavaScript files for data management -->
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/listings.js"></script>
+    <script>
+        // Load all listings on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            window.authManager.updateAuthUI();
+            window.listingsManager.displayListings();
+        });
+    </script>
+</body>
+</html>
